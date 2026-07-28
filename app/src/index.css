@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #faf7f1;
+  overscroll-behavior: none;
+}
+
+/* short grey flash when a region is tapped with the wrong color */
+@keyframes region-wrong-flash {
+  0% {
+    fill: #e8b4ab;
+  }
+  100% {
+    fill: #ffffff;
+  }
+}
+.region-wrong {
+  animation: region-wrong-flash 0.5s ease-out;
+}
+
+/* gentle pop-in when a region is painted */
+@keyframes region-fill-in {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.region-filled {
+  animation: region-fill-in 0.25s ease-out;
+}

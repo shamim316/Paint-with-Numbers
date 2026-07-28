@@ -1,0 +1,69 @@
+{
+  "puzzles": [
+    {
+      "id": "eiffel-tower",
+      "title": "Eiffel Tower",
+      "place": "Paris, France",
+      "continent": "Europe",
+      "difficulty": "medium"
+    },
+    {
+      "id": "big-ben",
+      "title": "Big Ben",
+      "place": "London, United Kingdom",
+      "continent": "Europe",
+      "difficulty": "hard"
+    },
+    {
+      "id": "duomo-milano",
+      "title": "Duomo di Milano",
+      "place": "Milan, Italy",
+      "continent": "Europe",
+      "difficulty": "hard",
+      "unlock": { "type": "continent", "continent": "Europe", "count": 2 }
+    },
+    {
+      "id": "taj-mahal",
+      "title": "Taj Mahal",
+      "place": "Agra, India",
+      "continent": "Asia",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sydney-opera-house",
+      "title": "Sydney Opera House",
+      "place": "Sydney, Australia",
+      "continent": "Oceania",
+      "difficulty": "easy"
+    },
+    {
+      "id": "golden-gate-bridge",
+      "title": "Golden Gate Bridge",
+      "place": "San Francisco, USA",
+      "continent": "North America",
+      "difficulty": "hard"
+    },
+    {
+      "id": "statue-of-liberty",
+      "title": "Statue of Liberty",
+      "place": "New York, USA",
+      "continent": "North America",
+      "difficulty": "medium"
+    },
+    {
+      "id": "pyramids-of-giza",
+      "title": "Pyramids of Giza",
+      "place": "Giza, Egypt",
+      "continent": "Africa",
+      "difficulty": "easy"
+    },
+    {
+      "id": "christ-the-redeemer",
+      "title": "Christ the Redeemer",
+      "place": "Rio de Janeiro, Brazil",
+      "continent": "South America",
+      "difficulty": "medium",
+      "unlock": { "type": "total", "count": 3 }
+    }
+  ]
+}
