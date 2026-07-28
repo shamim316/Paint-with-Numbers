@@ -1,0 +1,172 @@
+{
+  "puzzles": [
+    {
+      "id": "eiffel-tower",
+      "title": "Eiffel Tower",
+      "place": "Paris, France",
+      "continent": "Europe",
+      "difficulty": "easy",
+      "colors": 22,
+      "minArea": 100,
+      "crop": [
+        0.15,
+        0.06,
+        0.7,
+        0.87
+      ],
+      "credit": {
+        "photographer": "Anthony DELANOIX",
+        "url": "https://unsplash.com/photos/Q0-fOL2nqZc"
+      }
+    },
+    {
+      "id": "big-ben",
+      "title": "Big Ben",
+      "place": "London, United Kingdom",
+      "continent": "Europe",
+      "difficulty": "medium",
+      "colors": 20,
+      "crop": [
+        0,
+        0,
+        1,
+        0.75
+      ],
+      "credit": {
+        "photographer": "Luke Tanis",
+        "url": "https://unsplash.com/photos/c_Pm7AXs21U"
+      }
+    },
+    {
+      "id": "duomo-milano",
+      "title": "Duomo di Milano",
+      "place": "Milan, Italy",
+      "continent": "Europe",
+      "difficulty": "hard",
+      "colors": 20,
+      "crop": [
+        0.35,
+        0,
+        0.533,
+        1
+      ],
+      "unlock": {
+        "type": "continent",
+        "continent": "Europe",
+        "count": 2
+      },
+      "credit": {
+        "photographer": "Simon PALLARD",
+        "url": "https://unsplash.com/photos/r4GN1e3TYBU"
+      }
+    },
+    {
+      "id": "taj-mahal",
+      "title": "Taj Mahal",
+      "place": "Agra, India",
+      "continent": "Asia",
+      "difficulty": "medium",
+      "colors": 20,
+      "crop": [
+        0.233,
+        0,
+        0.533,
+        1
+      ],
+      "credit": {
+        "photographer": "Jovyn Chamb",
+        "url": "https://unsplash.com/photos/iWMfiInivp4"
+      }
+    },
+    {
+      "id": "sydney-opera-house",
+      "title": "Sydney Opera House",
+      "place": "Sydney, Australia",
+      "continent": "Oceania",
+      "difficulty": "hard",
+      "colors": 18,
+      "crop": [
+        0.05,
+        0.08,
+        0.9,
+        0.92
+      ],
+      "credit": {
+        "photographer": "April Pethybridge",
+        "url": "https://unsplash.com/photos/KeDdztmEqVc"
+      }
+    },
+    {
+      "id": "golden-gate-bridge",
+      "title": "Golden Gate Bridge",
+      "place": "San Francisco, USA",
+      "continent": "North America",
+      "difficulty": "medium",
+      "colors": 20,
+      "credit": {
+        "photographer": "Joseph Barrientos",
+        "url": "https://unsplash.com/photos/Ji_G7Bu1MoM"
+      }
+    },
+    {
+      "id": "statue-of-liberty",
+      "title": "Statue of Liberty",
+      "place": "New York, USA",
+      "continent": "North America",
+      "difficulty": "hard",
+      "colors": 18,
+      "crop": [
+        0,
+        0.05,
+        1,
+        0.703
+      ],
+      "credit": {
+        "photographer": "Atahan Güç",
+        "url": "https://unsplash.com/photos/QcMeSaXPIF0"
+      }
+    },
+    {
+      "id": "pyramids-of-giza",
+      "title": "Pyramids of Giza",
+      "place": "Giza, Egypt",
+      "continent": "Africa",
+      "difficulty": "easy",
+      "colors": 20,
+      "minArea": 100,
+      "crop": [
+        0.05,
+        0,
+        0.9,
+        1
+      ],
+      "credit": {
+        "photographer": "Osama Elsayed",
+        "url": "https://unsplash.com/photos/vqRMXgVtGXM"
+      }
+    },
+    {
+      "id": "christ-the-redeemer",
+      "title": "Christ the Redeemer",
+      "place": "Rio de Janeiro, Brazil",
+      "continent": "South America",
+      "difficulty": "medium",
+      "colors": 20,
+      "minArea": 100,
+      "crop": [
+        0,
+        0.05,
+        1,
+        0.703
+      ],
+      "unlock": {
+        "type": "total",
+        "count": 3
+      },
+      "credit": {
+        "photographer": "Effie Kimble",
+        "url": "https://unsplash.com/photos/aMBnG1e9kiE"
+      }
+    }
+  ]
+}
