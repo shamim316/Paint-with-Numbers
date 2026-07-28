@@ -57,6 +57,9 @@ export default function PuzzleCard({ puzzle, progress, unlocked }: Props) {
         <div>
           <h3 className="text-sm font-bold text-stone-800">{puzzle.title}</h3>
           <p className="text-xs text-stone-500">{puzzle.place}</p>
+          {puzzle.credit && (
+            <p className="mt-0.5 text-[10px] text-stone-400">📷 {puzzle.credit.photographer} / Unsplash</p>
+          )}
         </div>
         <span
           className={`mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${DIFFICULTY_STYLE[puzzle.difficulty]}`}

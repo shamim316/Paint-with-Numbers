@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import type { PuzzleTemplate } from '../types/puzzle'
 
 interface Props {
@@ -15,9 +16,11 @@ function textColorFor(hex: string): string {
 }
 
 export default function PaletteBar({ template, filled, selectedColor, onSelect }: Props) {
-  const remaining = template.palette.map(
-    (_, ci) => template.regions.filter((r) => r.color === ci && !filled.has(r.id)).length,
-  )
+  const remaining = useMemo(() => {
+    const counts = template.palette.map(() => 0)
+    for (const r of template.regions) if (!filled.has(r.id)) counts[r.color]++
+    return counts
+  }, [template, filled])
 
   return (
     <div className="flex gap-2 overflow-x-auto px-3 py-2" role="listbox" aria-label="Colors">

@@ -34,6 +34,20 @@ export default function CompletionOverlay({ template }: { template: PuzzleTempla
         <p className="mt-1 text-sm text-stone-500">
           You painted the {template.title} — {template.place}.
         </p>
+        {template.credit && (
+          <p className="mt-1 text-xs text-stone-400">
+            📷 Photo by{' '}
+            <a
+              href={template.credit.url}
+              target="_blank"
+              rel="noreferrer"
+              className="underline hover:text-stone-600"
+            >
+              {template.credit.photographer}
+            </a>{' '}
+            on Unsplash
+          </p>
+        )}
         <div className="mt-4 flex justify-center gap-2">
           <button
             onClick={save}

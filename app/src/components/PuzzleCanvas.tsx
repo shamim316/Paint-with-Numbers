@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { memo, useEffect } from 'react'
 import type { PuzzleTemplate, Region } from '../types/puzzle'
 import { usePanZoom } from '../hooks/usePanZoom'
 
@@ -14,6 +14,38 @@ interface Props {
 }
 
 const MIN_LABEL_SCREEN_PX = 7
+
+/** One puzzle region. Memoized: only re-renders when its own state flips. */
+const RegionPath = memo(function RegionPath({
+  region,
+  color,
+  isFilled,
+  isHint,
+  wrongSeq,
+  completed,
+}: {
+  region: Region
+  color: string
+  isFilled: boolean
+  isHint: boolean
+  /** 0 when not wrong; a fresh seq re-mounts to replay the flash animation */
+  wrongSeq: number
+  completed: boolean
+}) {
+  return (
+    <path
+      key={wrongSeq}
+      data-region={isFilled || completed ? undefined : region.id}
+      d={region.path}
+      fillRule="evenodd"
+      fill={isFilled ? color : isHint ? '#f3ecdb' : '#ffffff'}
+      stroke={isFilled ? color : isHint ? '#c0a86e' : '#d5cfc4'}
+      strokeWidth={isFilled ? 1.2 : isHint ? 2 : 1}
+      vectorEffect={isFilled ? undefined : 'non-scaling-stroke'}
+      className={wrongSeq > 0 ? 'region-wrong' : isFilled ? 'region-filled' : undefined}
+    />
+  )
+})
 
 export default function PuzzleCanvas({
   template,
@@ -64,25 +96,17 @@ export default function PuzzleCanvas({
             fill="#ffffff"
             className="drop-shadow-md"
           />
-          {template.regions.map((r) => {
-            const isFilled = filled.has(r.id)
-            const isWrong = wrongRegion?.id === r.id
-            const isHint = !completed && !isFilled && r.color === selectedColor
-            const color = template.palette[r.color]
-            return (
-              <path
-                key={`${r.id}-${isWrong ? wrongRegion?.seq : 0}`}
-                data-region={isFilled || completed ? undefined : r.id}
-                d={r.path}
-                fillRule="evenodd"
-                fill={isFilled ? color : isHint ? '#f3ecdb' : '#ffffff'}
-                stroke={isFilled ? color : isHint ? '#c0a86e' : '#d5cfc4'}
-                strokeWidth={isFilled ? 1.2 : isHint ? 2 : 1}
-                vectorEffect={isFilled ? undefined : 'non-scaling-stroke'}
-                className={isWrong ? 'region-wrong' : isFilled ? 'region-filled' : undefined}
-              />
-            )
-          })}
+          {template.regions.map((r) => (
+            <RegionPath
+              key={r.id}
+              region={r}
+              color={template.palette[r.color]}
+              isFilled={filled.has(r.id)}
+              isHint={!completed && !filled.has(r.id) && r.color === selectedColor}
+              wrongSeq={wrongRegion?.id === r.id ? wrongRegion.seq : 0}
+              completed={completed}
+            />
+          ))}
           {!completed &&
             template.regions.map((r) => {
               if (filled.has(r.id)) return null

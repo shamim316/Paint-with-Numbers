@@ -14,6 +14,11 @@ export interface Region {
   label: RegionLabel
 }
 
+export interface PhotoCredit {
+  photographer: string
+  url: string
+}
+
 export interface PuzzleTemplate {
   id: string
   title: string
@@ -22,6 +27,7 @@ export interface PuzzleTemplate {
   difficulty: 'easy' | 'medium' | 'hard'
   width: number
   height: number
+  credit?: PhotoCredit | null
   palette: string[]
   regions: Region[]
 }
@@ -39,6 +45,7 @@ export interface ManifestPuzzle {
   regionCount: number
   colorCount: number
   unlock?: UnlockRule
+  credit?: PhotoCredit | null
 }
 
 export interface Manifest {
